@@ -13,9 +13,7 @@ This repo is also a Sunbird plugin repository, so you can add it once and instal
 3. Enter `averymeow/sunbird-plugins` (or `https://github.com/averymeow/sunbird-plugins`). Sunbird warns that plugins from a repository are unreviewed and run as you; accept to add it.
 4. The repo's plugins appear in their own section with Install and Uninstall buttons. Installed copies update from this repo when a new index is published.
 
-Sunbird reads the index from the assets of the latest release on this repo (`external.json`, next to one `<name>.js` per plugin). Each entry carries the plugin's version and the SHA-256 of its bundle, which Sunbird checks before installing. The files are rebuilt from `main` on every push, so the release is not edited by hand.
-
-Without the repository, single files still work: in the same settings page choose to install from a file or an HTTPS link, for example `https://github.com/averymeow/sunbird-plugins/releases/latest/download/no-ring-calls.js`. Plugins installed that way do not update themselves, so the repository is the better route.
+You can also install them manually by copying the link to the plugin
 
 ## Plugins
 
