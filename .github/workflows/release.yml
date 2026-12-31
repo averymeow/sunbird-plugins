@@ -1,0 +1,50 @@
+name: Publish plugin index
+
+# Rebuilds external.json and the plugin bundles on every push to main and
+# replaces the assets of the "plugins" release. Sunbird reads
+# https://github.com/averymeow/sunbird-plugins/releases/latest/download/external.json
+# when someone adds "averymeow/sunbird-plugins" as a plugin repository.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: plugin-index
+  cancel-in-progress: true
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Build dist/external.json and bundles
+        run: node scripts/build-index.mjs
+
+      - name: Update the plugins release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag=plugins
+          if ! gh release view "$tag" >/dev/null 2>&1; then
+            gh release create "$tag" --latest \
+              --title "Plugin index" \
+              --notes "Sunbird plugin repository: add \`averymeow/sunbird-plugins\` in Settings > Sunbird to install and update these plugins. Assets are rebuilt from main on every push."
+          fi
+          # Drop assets for plugins that no longer exist.
+          for asset in $(gh release view "$tag" --json assets --jq '.assets[].name'); do
+            if [ ! -f "dist/$asset" ]; then
+              gh release delete-asset "$tag" "$asset" --yes
+            fi
+          done
+          gh release upload "$tag" dist/external.json dist/*.js --clobber
