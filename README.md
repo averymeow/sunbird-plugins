@@ -21,11 +21,3 @@ You can also install them manually by copying the link to the plugin
 | --- | --- | --- | --- |
 | [no-ring-calls](no-ring-calls/no-ring-calls.js) | Starts calls in DMs and group chats without ringing the other people | Android | `discord` |
 | [social-embed-fixer](social-embed-fixer/social-embed-fixer.js) | Rewrites embed-fixer links (fxtwitter, fxinstagram, tnktok, etc.) to official links so Android can open them in the official apps | Android | `gateway`, `discord`, `hooks` |
-
-## Updating a plugin
-
-Bump `// @version` in the plugin's `// @` header and push to `main`. The **Publish plugin index** workflow rebuilds `external.json` and every bundle and replaces the assets of the `plugins` release, and Sunbird then offers the update to anyone who installed the plugin from this repo. Without a version bump the change is still uploaded, but installed copies are not offered it.
-
-To add a plugin, put it at `<name>/<name>.js` (or `<name>.js` at the repo root) with a `// @description` line and push. To try the build locally, run `node scripts/build-index.mjs`; it writes `dist/external.json` and `dist/<name>.js` with LF line endings and prints each plugin's SHA-256.
-
-Only pushes to `main` publish. The release is created by the workflow on the first run; if you delete the `plugins` release, the next push recreates it.
